@@ -205,22 +205,17 @@ const bgMusic = document.getElementById("bgMusic");
 if (musicToggle && bgMusic) {
 
     bgMusic.src = "https://widiiiaa230706-dotcom.github.io/PortofolioWidia23/music.mp3";
-    bgMusic.load();
 
     musicToggle.addEventListener("click", async function () {
-        if (bgMusic.paused) {
-            try {
+        try {
+            if (bgMusic.paused) {
                 await bgMusic.play();
-
-                musicToggle.innerHTML = '<i class="bi bi-pause-fill"></i>';
-                musicToggle.title = "Pause Musik";
-
-            } catch (error) {
-                console.error("Kesalahan musik:", error);
-                alert("Musik gagal diputar: " + error.message);
+            } else {
+                bgMusic.pause();
             }
-        } else {
-            bgMusic.pause();
+        } catch (error) {
+            console.error("Musik gagal:", error);
+            alert(error.message);
         }
     });
 
