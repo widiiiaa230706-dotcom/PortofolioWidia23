@@ -202,30 +202,35 @@ window.addEventListener("scroll", function () {
 const musicToggle = document.getElementById("musicToggle");
 const bgMusic = document.getElementById("bgMusic");
 
-musicToggle.addEventListener("click", async function () {
-    if (bgMusic.paused) {
-        try {
-            bgMusic.volume = 1;
-            await bgMusic.play();
+if (musicToggle && bgMusic) {
 
-            musicToggle.innerHTML = '<i class="bi bi-pause-fill"></i>';
-            musicToggle.title = "Pause Musik";
+    bgMusic.src = "https://widiiiaa230706-dotcom.github.io/PortofolioWidia23/music.mp3";
+    bgMusic.load();
 
-        } catch (error) {
-            console.error("Gagal memutar musik:", error);
-            alert("Musik gagal diputar. Silakan periksa koneksi dan file musik.");
+    musicToggle.addEventListener("click", async function () {
+        if (bgMusic.paused) {
+            try {
+                await bgMusic.play();
+
+                musicToggle.innerHTML = '<i class="bi bi-pause-fill"></i>';
+                musicToggle.title = "Pause Musik";
+
+            } catch (error) {
+                console.error("Kesalahan musik:", error);
+                alert("Musik gagal diputar: " + error.message);
+            }
+        } else {
+            bgMusic.pause();
         }
-    } else {
-        bgMusic.pause();
-    }
-});
+    });
 
-bgMusic.addEventListener("play", function () {
-    musicToggle.innerHTML = '<i class="bi bi-pause-fill"></i>';
-    musicToggle.title = "Pause Musik";
-});
+    bgMusic.addEventListener("play", function () {
+        musicToggle.innerHTML = '<i class="bi bi-pause-fill"></i>';
+        musicToggle.title = "Pause Musik";
+    });
 
-bgMusic.addEventListener("pause", function () {
-    musicToggle.innerHTML = '<i class="bi bi-play-fill"></i>';
-    musicToggle.title = "Putar Musik";
-});
+    bgMusic.addEventListener("pause", function () {
+        musicToggle.innerHTML = '<i class="bi bi-play-fill"></i>';
+        musicToggle.title = "Putar Musik";
+    });
+}
