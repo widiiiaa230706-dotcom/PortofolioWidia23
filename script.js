@@ -203,53 +203,29 @@ const musicToggle = document.getElementById("musicToggle");
 const bgMusic = document.getElementById("bgMusic");
 
 musicToggle.addEventListener("click", async function () {
-
     if (bgMusic.paused) {
-
         try {
-
+            bgMusic.volume = 1;
             await bgMusic.play();
 
-            musicToggle.innerHTML =
-                '<i class="bi bi-pause-fill"></i>';
-
+            musicToggle.innerHTML = '<i class="bi bi-pause-fill"></i>';
             musicToggle.title = "Pause Musik";
 
         } catch (error) {
-
-            alert(
-                "Musik belum bisa diputar. Pastikan file assets/music.mp3 sudah tersedia."
-            );
-
+            console.error("Gagal memutar musik:", error);
+            alert("Musik gagal diputar. Silakan periksa koneksi dan file musik.");
         }
-
     } else {
-
         bgMusic.pause();
-
-        musicToggle.innerHTML =
-            '<i class="bi bi-play-fill"></i>';
-
-        musicToggle.title = "Putar Musik";
-
     }
-
-});
-
-bgMusic.addEventListener("pause", function () {
-
-    musicToggle.innerHTML =
-        '<i class="bi bi-play-fill"></i>';
-
-    musicToggle.title = "Putar Musik";
-
 });
 
 bgMusic.addEventListener("play", function () {
-
-    musicToggle.innerHTML =
-        '<i class="bi bi-pause-fill"></i>';
-
+    musicToggle.innerHTML = '<i class="bi bi-pause-fill"></i>';
     musicToggle.title = "Pause Musik";
+});
 
+bgMusic.addEventListener("pause", function () {
+    musicToggle.innerHTML = '<i class="bi bi-play-fill"></i>';
+    musicToggle.title = "Putar Musik";
 });
